@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const talks = (await getCollection('talks'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'short' });
+---
+<Base title="Talks — Aymane El Maini">
+  <div class="container">
+    <div class="page">
+      <h1 class="page-title">talks</h1>
+      <ul>
+        {talks.map(t => (
+          <li class="talk">
+            <div class="talk-title">{t.data.title}</div>
+            <div class="meta">
+              <span class="event">{t.data.event}</span>
+              <span class="date">{fmt(t.data.date)}</span>
+            </div>
+            {t.data.description && <p class="desc">{t.data.description}</p>}
+            <div class="links">
+              {t.data.slides_url && (
+                <a href={t.data.slides_url} target="_blank" rel="noopener">slides →</a>
+              )}
+              {t.data.video_url && (
+                <a href={t.data.video_url} target="_blank" rel="noopener">video →</a>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+      {talks.length === 0 && <p class="empty">No talks yet.</p>}
+    </div>
+  </div>
+</Base>
+
+<style>
+  ul { list-style: none; padding: 0; }
+  .talk {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .talk-title { font-size: 1rem; font-weight: 700; color: var(--fg); margin-bottom: 0.4rem; }
+  .meta { display: flex; gap: 1rem; font-size: 0.9rem; margin-bottom: 0.4rem; }
+  .event { color: var(--orange); }
+  .date { color: var(--subtle); }
+  .desc { font-size: 1rem; color: var(--fg-dim); line-height: 1.6; margin: 0.4rem 0; }
+  .links { display: flex; gap: 0.75rem; }
+  .links a { font-size: 0.9rem; color: var(--aqua); }
+  .empty { color: var(--subtle); }
+</style>

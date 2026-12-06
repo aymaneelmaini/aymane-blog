@@ -1,0 +1,63 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+
+const path = Astro.url.pathname;
+const active = (href: string) =>
+  href === '/' ? path === '/' : path.startsWith(href);
+---
+<nav>
+  <div class="container">
+    <div class="inner">
+      <a href="/" class="logo">aymane</a>
+      <div class="links">
+        {[
+          ['/writing', 'writing'],
+          ['/talks',   'talks'],
+          ['/library', 'library'],
+          ['/now',     'now'],
+          ['/about',   'about'],
+        ].map(([href, label]) => (
+          <a href={href} class:list={['link', { active: active(href) }]}>{label}</a>
+        ))}
+        <ThemeToggle />
+      </div>
+    </div>
+  </div>
+</nav>
+
+<style>
+  nav {
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 0;
+  }
+  .inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .logo {
+    color: var(--yellow);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .logo:hover { text-decoration: none; opacity: 0.85; }
+  .links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+  .link {
+    font-size: 0.95rem;
+    color: var(--fg-dim);
+    text-decoration: none;
+  }
+  .link:hover,
+  .link.active {
+    color: var(--aqua);
+    text-decoration: none;
+  }
+</style>

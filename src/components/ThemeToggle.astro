@@ -1,0 +1,35 @@
+---
+---
+<button id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">
+  <span class="sun">☀</span>
+  <span class="moon">☾</span>
+</button>
+
+<style>
+  button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--fg-dim);
+    font-size: 0.85rem;
+    padding: 2px 6px;
+    line-height: 1;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  button:hover { color: var(--yellow); }
+
+  /* dark mode: show sun (to switch to light). light mode: show moon (to switch to dark) */
+  :global([data-theme="light"]) .sun { display: none; }
+  :global([data-theme="dark"]) .moon,
+  :global(:root:not([data-theme="light"])) .moon { display: none; }
+</style>
+
+<script>
+  const btn = document.getElementById('theme-toggle')!;
+  btn.addEventListener('click', () => {
+    const html = document.documentElement;
+    const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+  });
+</script>

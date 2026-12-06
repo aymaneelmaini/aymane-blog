@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('writing'))
+  .filter(p => !p.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+
+const byYear: Record<number, typeof posts> = {};
+for (const p of posts) {
+  const y = p.data.date.getFullYear();
+  (byYear[y] ??= []).push(p);
+}
+const years = Object.keys(byYear).map(Number).sort((a, b) => b - a);
+---
+<Base title="Writing — Aymane El Maini">
+  <div class="container">
+    <div class="page">
+      <h1 class="page-title">writing</h1>
+
+      {years.map(year => (
+        <section class="year">
+          <div class="section-label">{year}</div>
+          <ul>
+            {byYear[year].map(p => (
+              <li class="entry">
+                <a href={`/writing/${p.id}`}>{p.data.title}</a>
+                <span class="date">{fmt(p.data.date)}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+
+      {posts.length === 0 && <p class="empty">No posts yet. Coming soon.</p>}
+    </div>
+  </div>
+</Base>
+
+<style>
+  .year { margin-bottom: 2rem; }
+  ul { list-style: none; padding: 0; }
+  .entry {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 1rem;
+  }
+  .entry a { color: var(--fg); text-decoration: none; flex: 1; }
+  .entry a:hover { color: var(--aqua); }
+  .date { color: var(--subtle); font-size: 0.85rem; white-space: nowrap; }
+  .empty { color: var(--subtle); }
+</style>

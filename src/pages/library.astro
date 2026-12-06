@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const items = (await getCollection('library'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const typeOrder = ['book', 'article', 'video', 'conference', 'other'];
+const grouped: Record<string, typeof items> = {};
+for (const item of items) {
+  (grouped[item.data.type] ??= []).push(item);
+}
+const types = typeOrder.filter(t => grouped[t]?.length);
+
+const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n);
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'short' });
+---
+<Base title="Library — Aymane El Maini">
+  <div class="container">
+    <div class="page">
+      <h1 class="page-title">library</h1>
+
+      {types.map(type => (
+        <section class="group">
+          <div class="section-label">{type}s</div>
+          <ul>
+            {grouped[type].map(item => (
+              <li class="entry">
+                <div class="top">
+                  {item.data.url
+                    ? <a href={item.data.url} target="_blank" rel="noopener" class="title">{item.data.title}</a>
+                    : <span class="title">{item.data.title}</span>
+                  }
+                  {item.data.rating && <span class="stars">{stars(item.data.rating)}</span>}
+                </div>
+                <div class="meta">
+                  {item.data.author && <span class="author">{item.data.author}</span>}
+                  <span class="date">{fmt(item.data.date)}</span>
+                </div>
+                <p class="take">{item.data.take}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+
+      {items.length === 0 && <p class="empty">Nothing yet.</p>}
+    </div>
+  </div>
+</Base>
+
+<style>
+  .group { margin-bottom: 2.5rem; }
+  ul { list-style: none; padding: 0; }
+  .entry {
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 0.25rem;
+  }
+  .title { font-size: 1rem; font-weight: 600; color: var(--fg); text-decoration: none; }
+  a.title:hover { color: var(--aqua); }
+  .stars { font-size: 0.9rem; color: var(--yellow); letter-spacing: 1px; white-space: nowrap; }
+  .meta { display: flex; gap: 1rem; font-size: 0.85rem; margin-bottom: 0.4rem; }
+  .author { color: var(--orange); }
+  .date { color: var(--subtle); }
+  .take { font-size: 0.9rem; color: var(--fg-dim); line-height: 1.6; font-style: italic; margin: 0; }
+  .empty { color: var(--subtle); }
+</style>

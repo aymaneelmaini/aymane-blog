@@ -1,0 +1,159 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../data/site';
+
+const posts = (await getCollection('writing'))
+  .filter(p => !p.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const recentLibrary = (await getCollection('library'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 2);
+
+const nowEntries = await getCollection('now');
+const nowEntry = nowEntries[0];
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'short' });
+---
+<Base>
+  <div class="container">
+    <div class="page">
+
+      <div class="intro">
+        <div class="intro-text">
+          <h1 class="name">{site.name}</h1>
+          <p class="bio">{site.bio}</p>
+        </div>
+        <div class="photo-slot">
+          <img src="/photo.jpg" alt="Aymane" class="photo" />
+        </div>
+      </div>
+
+      {posts.length > 0 && (
+        <section class="section">
+          <div class="section-label">recently writing</div>
+          <ul>
+            {posts.map(p => (
+              <li class="row">
+                <a href={`/writing/${p.id}`}>{p.data.title}</a>
+                <span class="dim">{fmt(p.data.date)}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {recentLibrary.length > 0 && (
+        <section class="section">
+          <div class="section-label">recently reading</div>
+          <ul>
+            {recentLibrary.map(b => (
+              <li class="book-row">
+                <span class="book-title">{b.data.title}</span>
+                {b.data.author && <span class="book-author">— {b.data.author}</span>}
+                <span class="book-take">{b.data.take}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {nowEntry && (
+        <section class="section no-border">
+          <div class="section-label">now</div>
+          <p class="now-text">{nowEntry.data.summary ?? 'Learning, building, writing.'}</p>
+          <a href="/now" class="more">read more →</a>
+        </section>
+      )}
+
+    </div>
+  </div>
+</Base>
+
+<style>
+  .intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .intro-text { flex: 1; }
+  .name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--fg);
+    margin-bottom: 0.6rem;
+  }
+  .bio {
+    font-size: 1rem;
+    color: var(--fg-dim);
+    line-height: 1.65;
+    max-width: 38ch;
+  }
+  .photo-slot { flex-shrink: 0; }
+  .photo {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: 2px solid var(--yellow);
+    object-fit: cover;
+    display: block;
+    /* Fallback color if photo missing */
+    background: var(--surface);
+  }
+
+  ul { list-style: none; padding: 0; }
+
+  .row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.3rem 0;
+    font-size: 1rem;
+  }
+  .row a {
+    color: var(--aqua);
+    text-decoration: none;
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .row a:hover { text-decoration: underline; }
+  .dim {
+    color: var(--muted);
+    font-size: 0.85rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .book-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    margin-bottom: 0.9rem;
+  }
+  .book-title { font-size: 1rem; color: var(--orange); }
+  .book-author { font-size: 0.9rem; color: var(--fg-dim); }
+  .book-take { font-size: 0.9rem; color: var(--subtle); font-style: italic; }
+
+  .now-text {
+    font-size: 1rem;
+    color: var(--fg-dim);
+    line-height: 1.65;
+    margin-bottom: 0.5rem;
+  }
+  .more {
+    font-size: 0.9rem;
+    color: var(--subtle);
+    text-decoration: none;
+  }
+  .more:hover { color: var(--aqua); }
+</style>
