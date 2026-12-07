@@ -2,6 +2,7 @@
 title: "How 1 Millisecond Broke Our Rewards System"
 date: 2026-06-11
 description: "A real-world concurrency bug where optimistic locking and a 1ms race condition caused a user to end up with -50 reward points instead of the expected final state."
+draft: true
 tags:
   - databases
   - concurrency
