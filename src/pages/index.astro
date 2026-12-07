@@ -104,8 +104,12 @@ const fmt = (d: Date) =>
     border: 2px solid var(--yellow);
     object-fit: cover;
     display: block;
-    /* Fallback color if photo missing */
     background: var(--surface);
+  }
+  @media (max-width: 600px) {
+    .intro { flex-direction: column-reverse; gap: 1rem; }
+    .photo { width: 100px; height: 100px; }
+    .bio { max-width: 100%; }
   }
 
   ul { list-style: none; padding: 0; }
