@@ -78,15 +78,15 @@ const fmt = (d: Date) =>
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1.5rem;
-    margin-bottom: 2.5rem;
-    padding-bottom: 2rem;
+    gap: 1.6rem;
+    margin-bottom: 2.4rem;
+    padding-bottom: 2.4rem;
     border-bottom: 1px solid var(--border);
   }
   .intro-text { flex: 1; }
   .name {
     font-size: 1.5rem;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--fg);
     margin-bottom: 0.6rem;
   }
@@ -98,29 +98,37 @@ const fmt = (d: Date) =>
   }
   .photo-slot { flex-shrink: 0; }
   .photo {
-    width: 160px;
-    height: 160px;
-    border-radius: 50%;
-    border: 2px solid var(--yellow);
+    width: 256px;
+    height: 320px;
+    border-radius: 4px;
     object-fit: cover;
+    object-position: center top;
     display: block;
     background: var(--surface);
   }
   @media (max-width: 600px) {
     .intro { flex-direction: column-reverse; gap: 1rem; }
-    .photo { width: 100px; height: 100px; }
+    .photo { width: 160px; height: 200px; }
     .bio { max-width: 100%; }
   }
 
-  ul { list-style: none; padding: 0; }
+  ul { list-style: none; padding: 0; counter-reset: post-index; }
 
   .row {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     gap: 0.75rem;
-    padding: 0.3rem 0;
+    padding: 0.4rem 0;
     font-size: 1rem;
+  }
+  .row::before {
+    content: counter(post-index, decimal-leading-zero);
+    counter-increment: post-index;
+    color: var(--muted);
+    font-size: 0.7rem;
+    flex-shrink: 0;
+    min-width: 1.6rem;
   }
   .row a {
     color: var(--fg);
@@ -141,18 +149,18 @@ const fmt = (d: Date) =>
   .book-row {
     display: flex;
     flex-direction: column;
-    gap: 0.15rem;
-    margin-bottom: 0.9rem;
+    gap: 0.2rem;
+    margin-bottom: 1rem;
   }
-  .book-title { font-size: 1rem; color: var(--orange); }
+  .book-title { font-size: 1rem; color: var(--fg); }
   .book-author { font-size: 0.9rem; color: var(--fg-dim); }
-  .book-take { font-size: 0.9rem; color: var(--subtle); font-style: italic; }
+  .book-take { font-size: 0.9rem; color: var(--subtle); }
 
   .now-text {
     font-size: 1rem;
     color: var(--fg-dim);
     line-height: 1.65;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.4rem;
   }
   .more {
     font-size: 0.9rem;

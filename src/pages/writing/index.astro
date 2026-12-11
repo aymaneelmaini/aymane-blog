@@ -42,7 +42,7 @@ const years = Object.keys(byYear).map(Number).sort((a, b) => b - a);
 
 <style>
   .year { margin-bottom: 2rem; }
-  ul { list-style: none; padding: 0; }
+  ul { list-style: none; padding: 0; counter-reset: entry-index; }
   .entry {
     display: flex;
     justify-content: space-between;
@@ -50,6 +50,14 @@ const years = Object.keys(byYear).map(Number).sort((a, b) => b - a);
     gap: 1rem;
     padding: 0.6rem 0;
     font-size: 1rem;
+    counter-increment: entry-index;
+  }
+  .entry::before {
+    content: counter(entry-index, decimal-leading-zero);
+    color: var(--muted);
+    font-size: 0.7rem;
+    flex-shrink: 0;
+    min-width: 1.6rem;
   }
   .entry a { color: var(--fg); text-decoration: none; flex: 1; }
   .entry a:hover { color: var(--aqua); }
