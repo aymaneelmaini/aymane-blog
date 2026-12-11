@@ -68,29 +68,29 @@ a:hover {
 .container {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 0 2rem;
+  padding: 0 2.4rem;
 }
 
 @media (max-width: 767px) {
   html, body { font-size: 16px; }
-  .container { padding: 0 1.25rem; }
+  .container { padding: 0 1.2rem; }
 }
 
 @media (min-width: 768px) {
   .container {
-    padding: 0 3.5rem;
+    padding: 0 3.2rem;
   }
 }
 
 @media (min-width: 1200px) {
   .container {
-    padding: 0 2rem;
+    padding: 0 2.4rem;
   }
 }
 
 /* Section labels */
 .section-label {
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   letter-spacing: 2px;
   text-transform: uppercase;
   color: var(--subtle);
@@ -99,13 +99,15 @@ a:hover {
 
 /* Page layout */
 .page {
-  padding: 2.5rem 0 5rem;
+  padding: 2.4rem 0 4.8rem;
 }
 
 .page-title {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--yellow);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--subtle);
   margin-bottom: 2rem;
 }
 
@@ -139,17 +141,17 @@ a:hover {
 }
 
 .prose h1 {
-  font-size: 1.4em;
+  font-size: 1.5rem;
   color: var(--fg);
 }
 
 .prose h2 {
-  font-size: 1.2em;
+  font-size: 1.2rem;
   color: var(--yellow);
 }
 
 .prose h3 {
-  font-size: 1.05em;
+  font-size: 1rem;
   color: var(--aqua);
 }
 

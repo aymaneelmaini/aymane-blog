@@ -123,17 +123,17 @@ const fmt = (d: Date) =>
     font-size: 1rem;
   }
   .row a {
-    color: var(--aqua);
+    color: var(--fg);
     text-decoration: none;
     flex: 1;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .row a:hover { text-decoration: underline; }
+  .row a:hover { color: var(--aqua); }
   .dim {
-    color: var(--muted);
-    font-size: 0.85rem;
+    color: var(--subtle);
+    font-size: 0.9rem;
     white-space: nowrap;
     flex-shrink: 0;
   }
